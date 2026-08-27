@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DebugMate — AI Debugging Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>DebugMate</h1>
+      <p class="tagline">Understand errors. Fix bugs faster.</p>
+    </header>
+
+    <section class="input-section">
+      <div class="field">
+        <label for="error-input">Error Message <span class="required">*</span></label>
+        <textarea
+          id="error-input"
+          rows="4"
+          placeholder="Paste your error message here...&#10;e.g. TypeError: Cannot read properties of undefined (reading 'map')"
+          aria-describedby="error-help"
+        ></textarea>
+        <small id="error-help" class="help-text">Required. The error message you want analyzed.</small>
+      </div>
+
+      <div class="field">
+        <label for="code-input">Code / Logs</label>
+        <textarea
+          id="code-input"
+          rows="6"
+          placeholder="Optionally paste the relevant code or logs...&#10;e.g. const users = data.users;&#10;users.map(user => console.log(user));"
+        ></textarea>
+        <small class="help-text">Optional. Helps the AI give a more precise analysis.</small>
+      </div>
+
+      <button id="analyze-btn" type="button">Analyze Error</button>
+    </section>
+
+    <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+    <section id="results-section" class="results-section hidden" aria-label="Analysis results">
+      <h2>Analysis</h2>
+      <div id="analysis-output" class="analysis-output"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
